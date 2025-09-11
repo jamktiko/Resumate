@@ -16,7 +16,25 @@
       cvUrl = `http://localhost:4000${data.pdfPath}`;
     }
   }
+
+  // --- Satunnaistäyttö ---
+  function fillRandom() {
+    const names = ['Matti Meikäläinen', 'Anna Virtanen', 'Kalle Korhonen'];
+    const emails = ['matti@testi.fi', 'anna@example.com', 'kalle@domain.fi'];
+    const experiences = [
+      '5 vuotta ohjelmistokehitystä JavaScriptillä.',
+      'Projektinhallintaa ja tiiminvetämistä IT-alalla.',
+      'Frontend- ja backend-kehitystä modernilla stackilla.',
+    ];
+
+    name = names[Math.floor(Math.random() * names.length)];
+    email = emails[Math.floor(Math.random() * emails.length)];
+    experience = experiences[Math.floor(Math.random() * experiences.length)];
+  }
 </script>
+
+<!-- Nappi vasempaan yläkulmaan -->
+<button class="fill-btn" on:click={fillRandom}>Täytä satunnaisilla</button>
 
 <main>
   <h1>Resumate – Prototyyppi</h1>
@@ -34,6 +52,26 @@
 </main>
 
 <style>
+  /* Satunnaistäyttönappi vasempaan yläkulmaan */
+  .fill-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #0b76ef;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(11, 118, 239, 0.18);
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .fill-btn:active {
+    transform: translateY(1px);
+  }
+
   main {
     font-family: 'Arial', sans-serif;
     background-color: #eeeeee; /* Tausta */
